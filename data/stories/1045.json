@@ -1,0 +1,11 @@
+{
+  "id": 1045,
+  "fields": {
+    "System.Title": "Monthly fraud MIS report for the Risk Committee",
+    "System.Description": "<p>Build a monthly MIS report of fraud cases by channel and amount for the Risk Committee pack.</p><p>Requested by: E50321</p><p>Systems: Risk MIS, Data Warehouse</p><p>Priority: Low. Due date: 2027-01-15</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Report available on the 3rd working day</li><li>Figures reconcile with the fraud register</li></ul>",
+    "System.Tags": "report",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

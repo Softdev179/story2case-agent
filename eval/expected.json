@@ -1,0 +1,126 @@
+{
+  "1041": {
+    "outcome": "CREATED",
+    "case_type": "KYC_UPDATE",
+    "priority": "P2",
+    "requested_by": "E10234",
+    "affected_systems": [
+      "Finacle CBS",
+      "CRM"
+    ],
+    "due_date": "2026-12-20",
+    "customer_impact": false
+  },
+  "1042": {
+    "outcome": "CREATED",
+    "case_type": "ACCESS_REQUEST",
+    "priority": "P3",
+    "requested_by": "E20411",
+    "affected_systems": [
+      "Treasury Dashboard"
+    ],
+    "due_date": null,
+    "customer_impact": false
+  },
+  "1043": {
+    "outcome": "CREATED",
+    "case_type": "INCIDENT",
+    "priority": "P1",
+    "requested_by": "E30077",
+    "affected_systems": [
+      "Payments Hub",
+      "NEFT Gateway"
+    ],
+    "due_date": null,
+    "customer_impact": true
+  },
+  "1044": {
+    "outcome": "CREATED",
+    "case_type": "DATA_FIX",
+    "priority": "P2",
+    "requested_by": "E60455",
+    "affected_systems": [
+      "Loan Origination System",
+      "Finacle CBS"
+    ],
+    "due_date": "2026-12-31",
+    "customer_impact": false
+  },
+  "1045": {
+    "outcome": "CREATED",
+    "case_type": "REPORT_REQUEST",
+    "priority": "P4",
+    "requested_by": "E50321",
+    "affected_systems": [
+      "Risk MIS",
+      "Data Warehouse"
+    ],
+    "due_date": "2027-01-15",
+    "customer_impact": false
+  },
+  "1046": {
+    "outcome": "REVIEW",
+    "why": "no requester, system or clear request"
+  },
+  "1047": {
+    "outcome": "REVIEW",
+    "why": "requester E99999 does not exist"
+  },
+  "1048": {
+    "outcome": "DUPLICATE",
+    "why": "a case already exists"
+  },
+  "1049": {
+    "outcome": "CREATED",
+    "case_type": "INCIDENT",
+    "priority": "P2",
+    "requested_by": "E60455",
+    "affected_systems": [
+      "Loan Origination System"
+    ],
+    "due_date": null,
+    "customer_impact": false
+  },
+  "1050": {
+    "outcome": "CREATED",
+    "case_type": "KYC_UPDATE",
+    "priority": "P3",
+    "requested_by": "E10234",
+    "affected_systems": [
+      "CRM",
+      "Finacle CBS"
+    ],
+    "due_date": null,
+    "customer_impact": false
+  },
+  "1051": {
+    "outcome": "REVIEW",
+    "why": "SAP HR is not a known system"
+  },
+  "1052": {
+    "outcome": "REVIEW",
+    "why": "requester E70888 is inactive"
+  },
+  "1053": {
+    "outcome": "CREATED",
+    "case_type": "INCIDENT",
+    "priority": "P1",
+    "requested_by": "E30077",
+    "affected_systems": [
+      "Payments Hub"
+    ],
+    "due_date": null,
+    "customer_impact": true
+  },
+  "1054": {
+    "outcome": "CREATED",
+    "case_type": "DATA_FIX",
+    "priority": "P4",
+    "requested_by": "E40112",
+    "affected_systems": [
+      "Data Warehouse"
+    ],
+    "due_date": null,
+    "customer_impact": false
+  }
+}

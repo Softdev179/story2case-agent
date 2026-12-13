@@ -1,0 +1,11 @@
+{
+  "id": 1047,
+  "fields": {
+    "System.Title": "Re-KYC for high-risk customers in Pune region",
+    "System.Description": "<p>Run re-KYC for 40 high-risk customers whose KYC is overdue.</p><p>Requested by: E99999</p><p>Systems: Finacle CBS</p><p>Priority: High</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>All 40 customers contacted</li></ul>",
+    "System.Tags": "kyc",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1052,
+  "fields": {
+    "System.Title": "Refresh KYC for dormant accounts reactivated last week",
+    "System.Description": "<p>Refresh KYC for 12 dormant accounts that were reactivated.</p><p>Requested by: E70888</p><p>Systems: Finacle CBS</p><p>Priority: Medium</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>KYC refreshed for 12 accounts</li></ul>",
+    "System.Tags": "kyc",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

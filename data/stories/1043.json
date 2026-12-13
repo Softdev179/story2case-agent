@@ -1,0 +1,11 @@
+{
+  "id": 1043,
+  "fields": {
+    "System.Title": "NEFT outward batch failed - payments stuck",
+    "System.Description": "<div>The 14:00 NEFT outward batch failed and 1,203 payments are stuck. Customers are affected and the branch helpdesk is getting calls.</div><div>Requested by: E30077</div><div>Systems: Payments Hub, NEFT Gateway</div><div>Priority: Critical</div>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Stuck payments released or returned</li><li>Root cause documented</li></ul>",
+    "System.Tags": "incident; payments",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

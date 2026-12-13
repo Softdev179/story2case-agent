@@ -1,0 +1,16 @@
+{
+  "id": 1050,
+  "fields": {
+    "System.Title": "Update customer KYC details after PAN correction",
+    "System.Description": "<p>Customer with PAN ABCDE1234F (phone 9876543210) submitted a corrected PAN card. Update customer details in CRM and Finacle CBS (KYC update).</p><p>Requested by: E10234</p><p>Priority: Medium</p><p>Systems: CRM, Finacle CBS</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>PAN and name match the new card</li></ul>",
+    "System.Tags": "kyc",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": [
+    {
+      "name": "pan_letter.txt",
+      "text": "Letter from customer, PAN ABCDE1234F, account 123456789012345"
+    }
+  ]
+}

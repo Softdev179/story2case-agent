@@ -1,0 +1,11 @@
+{
+  "id": 1046,
+  "fields": {
+    "System.Title": "Fix the issue from yesterday's call",
+    "System.Description": "<p>Please look into the issue we discussed in yesterday's call and fix it ASAP.</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul></ul>",
+    "System.Tags": "urgent",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1054,
+  "fields": {
+    "System.Title": "Closed accounts showing as active in the customer master",
+    "System.Description": "<p>Vikram (E40112) needs the customer master in the Data Warehouse to stop showing closed accounts as active; about 900 records look wrong. Not urgent, sometime next month is fine.</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Closed accounts flagged correctly</li></ul>",
+    "System.Tags": "data-quality",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1042,
+  "fields": {
+    "System.Title": "Read-only access to Treasury Dashboard for new analysts",
+    "System.Description": "<p>Please grant read-only access (role TREASURY_VIEWER) for three new analysts joining the ALM desk.</p><p>Requested by: E20411</p><p>Systems: Treasury Dashboard</p><p>Priority: Medium</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Three analysts can log in</li><li>No write permissions granted</li></ul>",
+    "System.Tags": "access",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

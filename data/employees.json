@@ -1,0 +1,38 @@
+[
+  {
+    "employee_id": "E10234",
+    "name": "Priya Nair",
+    "department": "Retail Operations"
+  },
+  {
+    "employee_id": "E20411",
+    "name": "Rahul Menon",
+    "department": "Treasury"
+  },
+  {
+    "employee_id": "E30077",
+    "name": "Anita Desai",
+    "department": "Payments Operations"
+  },
+  {
+    "employee_id": "E40112",
+    "name": "Vikram Rao",
+    "department": "Data Governance"
+  },
+  {
+    "employee_id": "E50321",
+    "name": "Meera Iyer",
+    "department": "Risk"
+  },
+  {
+    "employee_id": "E60455",
+    "name": "Suresh Kumar",
+    "department": "Lending Operations"
+  },
+  {
+    "employee_id": "E70888",
+    "name": "Kiran Shetty",
+    "department": "Retail Operations",
+    "active": false
+  }
+]

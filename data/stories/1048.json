@@ -1,0 +1,11 @@
+{
+  "id": 1048,
+  "fields": {
+    "System.Title": "Access to Internet Banking admin console for support lead",
+    "System.Description": "<p>Grant admin console access to the new support lead.</p><p>Requested by: E10234</p><p>Systems: Internet Banking</p><p>Priority: Medium</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Access granted and logged</li></ul>",
+    "System.Tags": "access",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

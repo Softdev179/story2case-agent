@@ -1,0 +1,11 @@
+{
+  "id": 1051,
+  "fields": {
+    "System.Title": "Give payroll team access to SAP HR salary module",
+    "System.Description": "<p>Grant the payroll team access to the SAP HR salary module.</p><p>Requested by: E40112</p><p>Systems: SAP HR</p><p>Priority: Medium</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Payroll team can open the module</li></ul>",
+    "System.Tags": "access",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

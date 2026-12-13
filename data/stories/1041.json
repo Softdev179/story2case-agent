@@ -1,0 +1,16 @@
+{
+  "id": 1041,
+  "fields": {
+    "System.Title": "Update registered address for customers moved in branch migration",
+    "System.Description": "<div>As part of the Andheri branch migration, 214 customers need their registered address updated (KYC address update) in the core banking system and CRM.</div><div>Requested by: E10234 (Priya Nair, Retail Ops).</div><div>Systems: Finacle CBS, CRM</div><div>Priority: High. Due date: 2026-12-20</div>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>All 214 addresses updated in Finacle CBS</li><li>CRM shows the new address</li><li>Customers receive an SMS confirmation</li></ul>",
+    "System.Tags": "kyc; branch-migration",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": [
+    {
+      "name": "address_list.csv",
+      "text": "account_no,new_address\n123456789012,12 MG Road Mumbai\n987654321098,4 Link Road Mumbai\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": 1044,
+  "fields": {
+    "System.Title": "Correct wrong branch codes on 56 loan accounts",
+    "System.Description": "<p>56 loan accounts were migrated with the wrong branch code, so interest income is booked to the wrong branch. Data fix needed.</p><p>Requested by: E60455</p><p>Systems: Loan Origination System, Finacle CBS</p><p>Priority: High. Due: 2026-12-31</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Branch codes corrected for all 56 accounts</li><li>Reconciliation report attached</li></ul>",
+    "System.Tags": "data-fix",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": [
+    {
+      "name": "accounts.txt",
+      "text": "Accounts with wrong branch code: 56 rows, see data warehouse extract DW-2291"
+    }
+  ]
+}

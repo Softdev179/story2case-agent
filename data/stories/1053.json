@@ -1,0 +1,11 @@
+{
+  "id": 1053,
+  "fields": {
+    "System.Title": "IMPS refunds rejected since this morning",
+    "System.Description": "<p>Hi team, Anita from payments ops here (E30077). Since 9am the Payments Hub has been rejecting IMPS refunds, and around 300 customers are waiting for their money back. Please treat this as top priority.</p>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Refunds processed</li><li>Customers notified</li></ul>",
+    "System.Tags": "payments",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}

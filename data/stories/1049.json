@@ -1,0 +1,11 @@
+{
+  "id": 1049,
+  "fields": {
+    "System.Title": "Users locked out of Loan Origination System after password policy change",
+    "System.Description": "<div>Since last night's password policy change, around 30 credit officers are locked out of the Loan Origination System and cannot process applications.</div><div>Requested by: E60455</div><div>Systems: Loan Origination System</div><div>Priority: High</div>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>Officers can log in again</li><li>Policy change reviewed</li></ul>",
+    "System.Tags": "incident",
+    "System.WorkItemType": "User Story"
+  },
+  "attachments": []
+}
