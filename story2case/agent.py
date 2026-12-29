@@ -51,6 +51,7 @@ class RunResult:
     steps: list[Step] = field(default_factory=list)
     pii_masked: dict = field(default_factory=dict)
     usage: dict = field(default_factory=dict)
+    answered_by: str = "llm"  # llm | offline | offline-fallback
 
     def to_json(self) -> str:
         return json.dumps(self, default=lambda o: o.__dict__, indent=2)
@@ -62,6 +63,8 @@ class Agent:
 
     def run(self, story_id: int) -> RunResult:
         self.ctx.pii_seen = {}
+        if hasattr(self.llm, "start_run"):
+            self.llm.start_run()
         tools = openai_tool_specs()
         messages: list[dict] = [{"role": "system", "content": SYSTEM_PROMPT},
                                 {"role": "user", "content": json.dumps({"story_id": story_id})}]
@@ -116,6 +119,7 @@ class Agent:
             result.final_message = (result.final_message or "") + f" [fail-safe: {reason}]"
         result.pii_masked = dict(self.ctx.pii_seen)
         result.usage = usage
+        result.answered_by = getattr(self.llm, "answered_by", "llm")
         return result
 
 

@@ -105,3 +105,38 @@ class AzureDevOpsClient:
                     text = resp.text[:MAX_ATTACHMENT_CHARS]
             attachments.append(Attachment(name=name, text=text))
         return story_from_work_item(item, attachments)
+
+
+class OverlayStoryRepository:
+    """Wraps a repository and adds stories submitted through the API (the public demo's
+    "paste your own story"). Submitted stories live in memory only and get ids from 9001 up,
+    so they never collide with the sample stories or real work item ids in the demo."""
+
+    FIRST_ID = 9001
+
+    def __init__(self, base: StoryRepository, max_stories: int = 500):
+        self.base, self.max_stories = base, max_stories
+        self._custom: dict[int, Story] = {}
+        self._next = self.FIRST_ID
+
+    def get(self, story_id: int) -> Story:
+        if story_id in self._custom:
+            return self._custom[story_id]
+        return self.base.get(story_id)
+
+    def add(self, title: str, description: str, acceptance_criteria: list[str], tags: list[str],
+            attachments: list[Attachment]) -> Story:
+        if len(self._custom) >= self.max_stories:  # bounded memory: forget the oldest
+            del self._custom[min(self._custom)]
+        story = Story(id=self._next, title=title, description=description,
+                      acceptance_criteria=acceptance_criteria, tags=tags, attachments=attachments)
+        self._custom[story.id] = story
+        self._next += 1
+        return story
+
+    def ids(self) -> list[int]:
+        base = self.base.ids() if hasattr(self.base, "ids") else []
+        return base + sorted(self._custom)
+
+    def is_custom(self, story_id: int) -> bool:
+        return story_id in self._custom

@@ -22,3 +22,20 @@ jobs:
         with:
           name: eval-results
           path: eval/results_ci.md
+
+  docker:
+    # Builds the image Render deploys and smoke-tests it the way Render runs it ($PORT).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t story2case .
+      - name: Run container like Render and drive the agent over HTTP
+        run: |
+          docker run -d --name app -p 10000:10000 -e PORT=10000 -e CASE_DB=/tmp/cases.db story2case
+          for i in $(seq 1 30); do curl -sf localhost:10000/health && break; sleep 2; done
+          curl -sf localhost:10000/stories | grep -q '"id":1041'
+          curl -sf -X POST localhost:10000/runs/1042 | tee run.json
+          grep -q '"outcome":"CREATED"' run.json
+          curl -sf -X POST localhost:10000/runs/1048 | grep -q '"outcome":"DUPLICATE"'
+      - if: failure()
+        run: docker logs app

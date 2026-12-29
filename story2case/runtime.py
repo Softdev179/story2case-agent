@@ -4,6 +4,9 @@ STORY2CASE_LLM      offline (default) | openai
 LLM_BASE_URL        e.g. https://api.openai.com/v1 or http://localhost:11434/v1 (Ollama)
 LLM_API_KEY, LLM_MODEL
 ADO_ORG_URL, ADO_PROJECT, ADO_PAT   read stories from Azure DevOps instead of data/stories
+LLM_TIMEOUT_S, LLM_MAX_RETRIES
+LLM_FALLBACK_OFFLINE  true (default): if the real model fails, finish the run offline
+STORY2CASE_DATA     folder with stories/ and employees.json (default: repo's data/)
 CASE_DB             SQLite file for cases and reviews (default: in memory)
 """
 from __future__ import annotations
@@ -11,14 +14,15 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from story2case.ado import AzureDevOpsClient, FileStoryRepository
+from story2case.ado import AzureDevOpsClient, FileStoryRepository, OverlayStoryRepository
 from story2case.agent import Agent
 from story2case.cases import CaseStore, EmployeeDirectory
-from story2case.llm import OfflineAgentLLM, OpenAICompatibleLLM
+from story2case.llm import FallbackLLM, OfflineAgentLLM, OpenAICompatibleLLM
 from story2case.models import CaseDraft
 from story2case.tools import ToolContext
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+# Repo checkout by default; STORY2CASE_DATA when the package is installed elsewhere (Docker).
+DATA = Path(os.getenv("STORY2CASE_DATA", Path(__file__).resolve().parent.parent / "data"))
 
 
 def build_context(db: str | None = None) -> ToolContext:
@@ -26,6 +30,7 @@ def build_context(db: str | None = None) -> ToolContext:
         stories = AzureDevOpsClient(os.environ["ADO_ORG_URL"], os.environ["ADO_PROJECT"], os.environ["ADO_PAT"])
     else:
         stories = FileStoryRepository(DATA / "stories")
+    stories = OverlayStoryRepository(stories)
     store = CaseStore(db or os.getenv("CASE_DB", ":memory:"))
     seed_demo_case(store)
     return ToolContext(stories, EmployeeDirectory.from_file(DATA / "employees.json"), store,
@@ -43,8 +48,13 @@ def seed_demo_case(store: CaseStore) -> None:
 
 def build_llm():
     if os.getenv("STORY2CASE_LLM", "offline") == "openai":
-        return OpenAICompatibleLLM(os.getenv("LLM_BASE_URL", "https://api.openai.com/v1"),
-                                   os.getenv("LLM_API_KEY", ""), os.getenv("LLM_MODEL", "gpt-4o-mini"))
+        llm = OpenAICompatibleLLM(os.getenv("LLM_BASE_URL", "https://api.openai.com/v1"),
+                                  os.getenv("LLM_API_KEY", ""), os.getenv("LLM_MODEL", "gpt-4o-mini"),
+                                  timeout_s=float(os.getenv("LLM_TIMEOUT_S", "60")),
+                                  max_retries=max(1, int(os.getenv("LLM_MAX_RETRIES", "3"))))
+        if os.getenv("LLM_FALLBACK_OFFLINE", "true").lower() == "true":
+            return FallbackLLM(llm, OfflineAgentLLM())
+        return llm
     return OfflineAgentLLM()
 
 

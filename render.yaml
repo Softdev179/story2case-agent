@@ -1,0 +1,32 @@
+# Render Blueprint: New > Blueprint > pick this repo. Free plan only, no paid add-ons.
+# Cases live in SQLite on the instance's disk, which is wiped on every restart: fine for a demo.
+services:
+  - type: web
+    name: story2case-agent
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: STORY2CASE_LLM
+        value: openai
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL          # a different model from ReguLens: Groq's free limits are per model
+        value: openai/gpt-oss-20b
+      - key: LLM_API_KEY        # your free Groq key (no card on the account = no charges)
+        sync: false
+      - key: LLM_MAX_RETRIES
+        value: "1"
+      - key: LLM_TIMEOUT_S
+        value: "20"
+      - key: LLM_FALLBACK_OFFLINE
+        value: "true"
+      - key: CASE_DB
+        value: /tmp/cases.db
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "6"
+      - key: RATE_LIMIT_GLOBAL_PER_MINUTE
+        value: "15"
+      - key: CORS_ORIGINS
+        value: "*"

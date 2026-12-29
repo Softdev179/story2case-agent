@@ -43,6 +43,8 @@ class LLM(Protocol):
 
 
 class OpenAICompatibleLLM:
+    answered_by = "llm"
+
     def __init__(self, base_url: str, api_key: str, model: str, timeout_s: float = 60.0, max_retries: int = 3,
                  transport: httpx.BaseTransport | None = None):
         self.model, self.retries = model, max_retries
@@ -73,6 +75,8 @@ class OpenAICompatibleLLM:
 class OfflineAgentLLM:
     """Deterministic stand-in. Plays the same game as a real model: it only sees the
     conversation (including tool results) and answers with tool calls or a final message."""
+
+    answered_by = "offline"
 
     def next(self, messages: list[dict], tools: list[dict]) -> AssistantTurn:
         story_id = int(json.loads(messages[-1]["content"])["story_id"]) if messages[-1]["role"] == "user" \
@@ -116,6 +120,29 @@ class OfflineAgentLLM:
             return call("create_case", {**draft, "confidence": confidence})
         reason = "; ".join(notes) or f"low confidence {confidence:.2f}"
         return call("request_human_review", {"story_id": story_id, "reason": reason, "draft": draft})
+
+
+class FallbackLLM:
+    """Uses the real model, and if a call fails (rate limit, outage, bad key) finishes the run
+    with the offline model instead of failing it. This works mid-run because the offline model
+    decides only from the conversation so far, including tool results the real model asked for.
+    State is per run: call start_run() first. Not thread-safe; the API runs one agent at a time."""
+
+    def __init__(self, primary: LLM, fallback: LLM):
+        self.primary, self.fallback = primary, fallback
+        self.answered_by = "llm"
+        self.error: str | None = None
+
+    def start_run(self) -> None:
+        self.answered_by, self.error = "llm", None
+
+    def next(self, messages: list[dict], tools: list[dict]) -> AssistantTurn:
+        if self.answered_by == "llm":
+            try:
+                return self.primary.next(messages, tools)
+            except Exception as e:  # noqa: BLE001 - any provider failure degrades the same way
+                self.answered_by, self.error = "offline-fallback", f"{type(e).__name__}: {e}"[:200]
+        return self.fallback.next(messages, tools)
 
 
 def _tool_results(messages: list[dict]) -> dict[str, list[dict]]:
