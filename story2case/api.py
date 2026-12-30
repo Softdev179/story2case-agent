@@ -70,7 +70,7 @@ class Approval(Decision):
 @app.get("/")
 def root() -> dict:
     """What a person sees when they open the service's bare URL."""
-    demo = os.getenv("DEMO_URL", "https://ai-portfolio.onrender.com")
+    demo = os.getenv("DEMO_URL", "https://ai-portfolio-spx6.onrender.com")
     return {"service": "story2case agent API",
             "what": "A tool-calling LLM agent that turns Azure DevOps stories into validated bank cases, "
                     "checks duplicates and requesters, and sends uncertain ones to human review.",
