@@ -100,3 +100,8 @@ def test_fallback_state_resets_between_runs():
     Agent(llm, build_context()).run(1042)
     llm.primary = Healthy()
     assert Agent(llm, build_context()).run(1043).answered_by == "llm"
+
+
+def test_root_describes_the_service():
+    body = client.get("/").json()
+    assert body["service"] == "story2case agent API" and body["try_it"].endswith("#story")
